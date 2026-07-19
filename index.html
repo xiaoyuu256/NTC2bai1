@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luyện Nghe Tiếng Trung - Chủ Đề Ẩm Thực</title>
+    <style>
+        :root {
+            --primary: #e67e22;
+            --secondary: #2c3e50;
+            --success: #2ecc71;
+            --danger: #e74c3c;
+            --bg: #f5f7fa;
+            --card: #ffffff;
+            --text: #2c3e50;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--secondary), #34495e);
+            color: white;
+            text-align: center;
+            padding: 2.5rem 1rem;
+            border-bottom: 4px solid var(--primary);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        header h1 { margin: 0; font-size: 2.2rem; font-weight: 600; }
+        header p { margin: 0.5rem 0 0; opacity: 0.8; font-size: 1.1rem; }
+
+        .container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        h2 {
+            color: var(--secondary);
+            font-size: 1.4rem;
+            margin-top: 0;
+            border-left: 5px solid var(--primary);
+            padding-left: 12px;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Audio styling */
+        .audio-wrapper {
+            background: #fdf6ed;
+            border: 2px dashed var(--primary);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .audio-desc {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #d35400;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            font-size: 0.95rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn:hover { background: #d35400; transform: translateY(-1px); }
+        .btn-danger { background: var(--danger); }
+        .btn-danger:hover { background: #c0392b; }
+
+        .script-box {
+            display: none;
+            background: #f9f9f9;
+            border-left: 4px solid var(--secondary);
+            padding: 1rem;
+            margin-top: 1rem;
+            border-radius: 4px;
+            font-size: 1.05rem;
+        }
+
+        .script-box p { margin: 0.6rem 0; }
+
+        /* Quiz area */
+        .q-title { font-weight: 600; margin-top: 1.5rem; }
+        .options-list { list-style: none; padding: 0; margin: 0.5rem 0; }
+        .options-list li {
+            background: #f8f9fa;
+            border: 1px solid #e2e8f0;
+            padding: 0.75rem 1rem;
+            margin-bottom: 0.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .options-list li:hover { background: #edf2f7; }
+        .options-list li.correct { background: var(--success) !important; color: white; border-color: #27ae60; }
+        .options-list li.wrong { background: var(--danger) !important; color: white; border-color: #c0392b; }
+
+        /* Fill in blanks */
+        .fill-box { line-height: 2.8; font-size: 1.1rem; background: #fafafa; padding: 1.2rem; border-radius: 8px; }
+        .blank-in {
+            width: 110px;
+            padding: 0.3rem 0.5rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            text-align: center;
+            font-size: 1rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        .blank-in:focus { border-color: var(--primary); outline: none; }
+
+        /* Summary */
+        textarea {
+            width: 100%;
+            height: 120px;
+            padding: 0.75rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            resize: vertical;
+            font-family: inherit;
+            box-sizing: border-box;
+        }
+        
+        .result-text { margin-top: 1rem; font-weight: 600; color: var(--success); }
+        
+        .sample-box {
+            display: none;
+            background: #e8f8f5;
+            border-left: 4px solid var(--success);
+            padding: 1rem;
+            margin-top: 1rem;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>汉语听力强化练习</h1>
+        <p>Chủ đề: Ẩm thực & Từ vựng mở rộng (二层的教师食堂)</p>
+    </header>
+
+    <div class="container">
+
+        <!-- SECTION 1: AUDIO -->
+        <div class="card">
+            <h2>1. 听录音 (Nghe đoạn hội thoại)</h2>
+            <div class="audio-wrapper">
+                <div class="audio-desc">🎧 Bấm nút bên dưới để nghe bài hội thoại</div>
+                <!-- Thay link file audio mp3 thực tế vào thuộc tính src dưới đây nếu có -->
+                <audio controls style="width: 100%; max-width: 500px;">
+                    <source src="audio.mp3" type="audio/mpeg">
+                    Trình duyệt của bạn không hỗ trợ phát âm thanh.
+                </audio>
+            </div>
+            <button class="btn btn-danger" onclick="toggleScript()">显示/隐藏 文本 (Ẩn/Hiện Script Giáo Viên)</button>
+            
+            <div class="script-box" id="scriptBox">
+                <p><strong>张明：</strong>王华，学校<strong>二层</strong>的<strong>教师</strong>食堂怎么样？那里有什么<strong>菜</strong>做得好吃？</p>
+                <p><strong>王华：</strong>那里的<strong>西红柿炒鸡蛋</strong>最好吃，<strong>辣椒炒肉</strong>做得也不错。</p>
+                <p><strong>张明：</strong><strong>除了</strong>这两个菜，还有别的吗？我最喜欢吃甜的。</p>
+                <p><strong>王华：</strong>你喜欢吃甜的？很多<strong>外国</strong>人不习惯吃中国北方的甜味。<strong>可是</strong>我发现你<strong>不但</strong>能吃辣，<strong>而且</strong>还很喜欢吃甜，你的<strong>口福</strong>真不小！</p>
+                <p><strong>张明：</strong>哈哈，我<strong>以前</strong>不习惯，现在<strong>特别</strong>喜欢。听说那里的<strong>牛肉</strong><strong>饺子</strong>好吃极了，你会<strong>包</strong>吗？</p>
+                <p><strong>王华：</strong>我不大懂怎么包，不过我妈妈以前是开饺子馆儿的，她包得<strong>好吃极了</strong>。如果想吃，今天下午<strong>空儿</strong>去我家，让她包给你吃，<strong>米饭</strong>也管够！</p>
+                <p><strong>张明：</strong>那太好了！下午我刚好有空。不过去你 gia 吃那么多，我一定会<strong>越来越</strong><strong>胖</strong>的。</p>
+                <p><strong>王华：</strong>没关系，好朋友<strong>跟</strong>我一起吃，吃<strong>够</strong>了再减肥！<strong>以后</strong>我们还要一起去<strong>四川</strong>吃<strong>川味厨房</strong>呢！</p>
+            </div>
+        </div>
+
+        <!-- SECTION 2: MULTIPLE CHOICE -->
+        <div class="card">
+            <h2>2. 听力选择题 (Bài tập trắc nghiệm)</h2>
+            
+            <div class="q-title">1. 张明和王华在讨论哪里的食堂？</div>
+            <ul class="options-list">
+                <li onclick="checkQuiz(this, false)">A. 三层的学生食堂</li>
+                <li onclick="checkQuiz(this, true)">B. 二层的教师食堂</li>
+                <li onclick="checkQuiz(this, false)">C. 一层的川味厨房</li>
+            </ul>
+
+            <div class="q-title">2. 王华的妈妈以前是做什么的？</div>
+            <ul class="options-list">
+                <li onclick="checkQuiz(this, false)">A. 在学校食堂当老师</li>
+                <li onclick="checkQuiz(this, true)">B. 开饺子馆儿的</li>
+                <li onclick="checkQuiz(this, false)">C. 去四川学做菜的</li>
+            </ul>
+
+            <div class="q-title">3. 张明为什么担心自己会“越来越胖”？</div>
+            <ul class="options-list">
+                <li onclick="checkQuiz(this, false)">A. 因为他只喜欢吃不辣的菜</li>
+                <li onclick="checkQuiz(this, false)">B. 因为他每天都要去四川饭馆</li>
+                <li onclick="checkQuiz(this, true)">C. 因为他要去王华家吃妈妈包的饺子和米饭</li>
+            </ul>
+        </div>
+
+        <!-- SECTION 3: FILL IN BLANKS -->
+        <div class="card">
+            <h2>3. 听录音，填空 (Điền vào chỗ trống)</h2>
+            <p style="color: #666; font-size: 0.95rem;">Điền các từ vựng chữ Hán đã học thích hợp vào ô trống:</p>
+            <div class="fill-box">
+                1. 许多 <input type="text" id="b1" class="blank-in"> 人不习惯吃中国菜，可是张明 <input type="text" id="b2" class="blank-in"> 能吃辣， <input type="text" id="b3" class="blank-in"> 还喜欢吃甜的。 <br>
+                2. 王华的妈妈以前开过店，所以她包的 <input type="text" id="b4" class="blank-in"> 好吃极了。 <br>
+                3. 如果张明今天下午有 <input type="text" id="b5" class="blank-in"> ，就可以去王华家吃饭。 <br>
+                4. 张明觉得如果吃得太多，自己会 <input type="text" id="b6" class="blank-in"> 胖。
+            </div>
+            <button class="btn" style="margin-top: 1.5rem;" onclick="checkBlanks()">核对答案 (Kiểm tra kết quả)</button>
+            <div class="result-text" id="blankResult"></div>
+        </div>
+
+        <!-- SECTION 4: SUMMARY -->
+        <div class="card">
+            <h2>4. 听力文本复述/总结 (Tóm tắt hội thoại)</h2>
+            <p style="color: #666; font-size: 0.95rem;">请用汉语写一段短文，总结上面对话的主要内容（不少于50字）：</p>
+            <textarea id="summaryText" placeholder="Nhập đoạn văn tóm tắt tiếng Trung của học sinh tại đây..."></textarea>
+            <button class="btn" style="margin-top: 1rem;" onclick="showSample()">提交并查看参考范文 (Xem bài mẫu)</button>
+            
+            <div class="sample-box" id="sampleBox">
+                <strong>参考范文 (Bài mẫu tham khảo):</strong><br>
+                张明和王华在谈论学校二层教师食堂的菜。张明不但喜欢吃辣的，而且也很喜欢吃甜的。王华说她妈妈以前是开饺子馆儿的，包的牛肉饺子非常特别、好吃极了。因为张明今天下午有空儿，所以王华请他去家里吃饺子和米饭。张明很高兴，但是担心自己吃饱了会越来越胖。
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function toggleScript() {
+            const box = document.getElementById("scriptBox");
+            box.style.display = (box.style.display === "block") ? "none" : "block";
+        }
+
+        function checkQuiz(element, isCorrect) {
+            const siblings = element.parentNode.getElementsByTagName("li");
+            for (let li of siblings) { li.className = ""; }
+            element.className = isCorrect ? "correct" : "wrong";
+        }
+
+        function checkBlanks() {
+            const answers = { b1: "外国", b2: "不但", b3: "而且", b4: "饺子", b5: "空儿", b6: "越来越" };
+            let score = 0;
+            
+            if (document.getElementById("b1").value.trim() === answers.b1) score++;
+            if (document.getElementById("b2").value.trim() === answers.b2) score++;
+            if (document.getElementById("b3").value.trim() === answers.b3) score++;
+            if (document.getElementById("b4").value.trim() === answers.b4) score++;
+            
+            let v5 = document.getElementById("b5").value.trim();
+            if (v5 === answers.b5 || v5 === "空") score++;
+            
+            if (document.getElementById("b6").value.trim() === answers.b6) score++;
+
+            const res = document.getElementById("blankResult");
+            res.innerHTML = `Hoàn thành: Đúng ${score}/6 ô trống!<br><span style="color:#7f8c8d; font-size:0.9rem;">Đáp án: 1. 外国 / 不但 / 而且 | 2. 饺子 | 3. 空儿 (空) | 4. 越来越</span>`;
+        }
+
+        function showSample() {
+            const val = document.getElementById("summaryText").value.trim();
+            if(val.length < 5) {
+                alert("Học sinh cần nhập nội dung tóm tắt trước khi xem bài mẫu nhé!");
+                return;
+            }
+            document.getElementById("sampleBox").style.display = "block";
+        }
+    </script>
+</body>
+</html>
